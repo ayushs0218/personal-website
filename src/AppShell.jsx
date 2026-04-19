@@ -78,7 +78,7 @@ const projects = [
     period: "2022 - 2023",
     href: "https://ascent.cysun.org/project/project/view/202",
     repoHref: "https://github.com/LyJacky/VR-Trek",
-    image: "/VR Trek.jpg",
+    image: "VR Trek.jpg",
     summary: [
       "The VR Trek Project is a virtual reality application that lets users explore NASA planetary data from the Solar System Treks platform, including 3D terrain and satellite imagery of Mars. The prototype was built in Unity with SteamVR for HTC Vive headsets, allowing users to view Mars, toggle data layers, measure distance and elevation, and highlight areas for closer analysis.",
       "The goal of the project was to modernize the experience using tools like Unity and OpenXR so it could support multiple VR headsets, including Oculus devices, and be more flexible for future expansion. Long term, the platform could expand beyond Mars to other planetary bodies like the Moon, making it a stronger tool for collaborative visualization, research, and education.",
@@ -137,6 +137,8 @@ const sectionNavItems = [
   { id: "toolkit", label: "Skills" },
   { id: "contact", label: "Contact" },
 ];
+
+const assetUrl = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
 
 const contactLinks = [
   {
@@ -527,7 +529,7 @@ export default function AppShell() {
                 >
                   <MagicCard className="overflow-hidden rounded-full border border-white/10 bg-black/25 p-2.5 shadow-2xl shadow-black/20">
                     <img
-                      src="/profile.jpg"
+                      src={assetUrl("profile.jpg")}
                       alt="Ayush Singh portrait"
                       className="aspect-square w-full rounded-full object-cover object-center"
                     />
@@ -541,7 +543,7 @@ export default function AppShell() {
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Button>
                 <Button asChild size="lg" variant="secondary">
-                  <a href="/Ayush-Singh-Resume.docx" download>
+                  <a href={assetUrl("Ayush-Singh-Resume.docx")} download>
                     Resume
                   </a>
                 </Button>
@@ -754,13 +756,13 @@ export default function AppShell() {
                             className="cursor-zoom-in"
                             onClick={() =>
                               setLightboxImage({
-                                src: project.image,
+                                src: assetUrl(project.image),
                                 alt: `${project.title} preview`,
                               })
                             }
                           >
                             <img
-                              src={project.image}
+                              src={assetUrl(project.image)}
                               alt={`${project.title} preview`}
                               className="max-h-80 w-full max-w-3xl rounded-2xl border border-white/10 bg-black/30 object-contain"
                             />
@@ -915,7 +917,7 @@ export default function AppShell() {
                     </a>
                   </Button>
                   <Button asChild size="lg" variant="secondary">
-                    <a href="/Ayush-Singh-Resume.docx" download>
+                    <a href={assetUrl("Ayush-Singh-Resume.docx")} download>
                       <Download className="mr-2 h-4 w-4" />
                       Download Resume
                     </a>
