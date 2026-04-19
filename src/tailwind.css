@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --color-background: #070707;
+  --color-foreground: #f4f4f5;
+  --color-card: rgba(255, 255, 255, 0.04);
+  --color-card-foreground: #f4f4f5;
+  --color-popover: #09090b;
+  --color-popover-foreground: #f4f4f5;
+  --color-primary: #ef4444;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: rgba(255, 255, 255, 0.08);
+  --color-secondary-foreground: #fafafa;
+  --color-muted: rgba(255, 255, 255, 0.06);
+  --color-muted-foreground: #a1a1aa;
+  --color-accent: rgba(255, 255, 255, 0.08);
+  --color-accent-foreground: #fafafa;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-input: rgba(255, 255, 255, 0.12);
+  --color-ring: rgba(239, 68, 68, 0.6);
+  --radius: 1.25rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #070707;
+  color: #f4f4f5;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family:
+    "JetBrains Mono", "Fira Code", "Cascadia Code", "SFMono-Regular", Consolas,
+    "Liberation Mono", Menlo, monospace;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.magic-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.magic-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      220px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(244, 244, 245, 0.045),
+      transparent 58%
+    );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  z-index: -1;
+}
+
+.magic-card:hover::before {
+  opacity: 0.72;
+}
+
+.border-beam {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background:
+    conic-gradient(
+      from var(--beam-angle, 0deg),
+      transparent 0deg,
+      transparent 220deg,
+      rgba(244, 244, 245, 0.65) 280deg,
+      rgba(239, 68, 68, 0.55) 320deg,
+      transparent 360deg
+    );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.shiny-text {
+  background-image: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.95) 20%,
+    rgba(255, 255, 255, 0.35) 40%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
